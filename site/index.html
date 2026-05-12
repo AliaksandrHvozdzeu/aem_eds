@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!--
+    Local dev router: immediately replaces this document with index.plain.html
+    so that http://localhost:3000/ serves your local file instead of the remote
+    AEM boilerplate proxy. This file is NOT deployed — it only affects local dev.
+  -->
+  <script>
+    fetch('/index.plain.html')
+      .then((r) => r.text())
+      .then((html) => { document.open(); document.write(html); document.close(); })
+      .catch(() => { window.location.href = '/index.plain.html'; });
+  </script>
+</head>
+<body></body>
+</html>

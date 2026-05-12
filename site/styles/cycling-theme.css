@@ -1,0 +1,513 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CycleEdge — Cycling Theme
+   Extends / overrides the AEM boilerplate base styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --cycling-accent:   #ff5722;   /* vibrant orange — speed & energy */
+  --cycling-blue:     #007bff;   /* electric blue — technology & precision */
+  --cycling-dark:     #0d1117;   /* near-black — authority */
+  --cycling-mid:      #1e2a3a;   /* dark navy — depth */
+  --cycling-light:    #f0f4f8;   /* off-white sections */
+  --cycling-text:     #1a1a2e;   /* rich dark for body copy */
+  --cycling-muted:    #6b7280;   /* secondary text */
+
+  /* Override boilerplate tokens */
+  --background-color:    #ffffff;
+  --light-color:         var(--cycling-light);
+  --dark-color:          var(--cycling-mid);
+  --text-color:          var(--cycling-text);
+  --link-color:          var(--cycling-blue);
+  --link-hover-color:    #0056d6;
+
+  /* Typography */
+  --body-font-family:    'Montserrat', sans-serif;
+  --heading-font-family: 'Montserrat', sans-serif;
+
+  /* Sizing */
+  --heading-font-size-xxl: 58px;
+  --heading-font-size-xl:  44px;
+  --heading-font-size-l:   32px;
+  --heading-font-size-m:   24px;
+  --heading-font-size-s:   20px;
+  --heading-font-size-xs:  17px;
+}
+
+/* ── Global Typography ─────────────────────────────────────────────────────── */
+body {
+  font-family: var(--body-font-family);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font-family);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+/* ── Accent Button ─────────────────────────────────────────────────────────── */
+a.button.accent,
+button.button.accent {
+  background-color: var(--cycling-accent);
+  border-color:     var(--cycling-accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-radius: 50px;
+  padding: 0.6em 1.8em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+a.button.accent:hover,
+a.button.accent:focus-visible {
+  background-color: #e64a19;
+  border-color:     #e64a19;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.4);
+  text-decoration: none;
+}
+
+/* ── Section Spacing ───────────────────────────────────────────────────────── */
+main > .section {
+  margin: 64px 0;
+}
+
+main > .section:first-of-type {
+  margin-top: 0;
+}
+
+/* Alternate light sections */
+main > .section.light,
+main > .section.highlight {
+  background-color: var(--cycling-light);
+  padding: 64px 0;
+  margin: 0;
+}
+
+/* ── Fade-in Scroll Animation ──────────────────────────────────────────────── */
+@keyframes cycling-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > .section {
+  animation: cycling-fade-up 0.65s ease both;
+}
+
+main > .section:nth-child(1) { animation-delay: 0.05s; }
+main > .section:nth-child(2) { animation-delay: 0.15s; }
+main > .section:nth-child(3) { animation-delay: 0.25s; }
+main > .section:nth-child(4) { animation-delay: 0.35s; }
+main > .section:nth-child(5) { animation-delay: 0.45s; }
+
+/* ── Hero Block ────────────────────────────────────────────────────────────── */
+.hero-container .hero-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Cinematic dark gradient over the hero image */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 11, 20, 0.15) 0%,
+    rgba(7, 11, 20, 0.35) 45%,
+    rgba(7, 11, 20, 0.88) 100%
+  );
+}
+
+.hero picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content rows inside the hero block */
+.hero > div {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 0.35em;
+  max-width: 800px;
+}
+
+/* Orange accent stripe on h1 */
+.hero h1::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 5px;
+  background: var(--cycling-accent);
+  border-radius: 3px;
+  margin-top: 0.4em;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 1.2em;
+}
+
+.hero p.button-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 1.5em;
+}
+
+.hero a.button {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.7em 2em;
+  border-radius: 50px;
+}
+
+.hero a.button:first-child {
+  background: var(--cycling-accent);
+  border-color: var(--cycling-accent);
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero a.button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255, 87, 34, 0.5);
+  text-decoration: none;
+}
+
+.hero a.button:not(:first-child) {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #fff;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hero a.button:not(:first-child):hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .hero > div {
+    padding: 0 48px 96px;
+  }
+}
+
+/* ── Columns Block ─────────────────────────────────────────────────────────── */
+.columns-container {
+  background: var(--cycling-light);
+  padding: 80px 0;
+  margin: 0 !important;
+}
+
+.columns > div {
+  gap: 56px;
+  align-items: center;
+}
+
+.columns .columns-img-col img {
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.columns .columns-img-col img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.26);
+}
+
+.columns h2 {
+  font-size: var(--heading-font-size-l);
+  font-weight: 800;
+  color: var(--cycling-dark);
+  position: relative;
+  padding-bottom: 0.6em;
+  margin-bottom: 0.6em;
+}
+
+.columns h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 4px;
+  background: var(--cycling-accent);
+  border-radius: 2px;
+}
+
+.columns p {
+  color: var(--cycling-muted);
+  line-height: 1.75;
+  font-size: 0.97rem;
+}
+
+/* Bold key-value lines (e.g. **Carbon Fiber** — description) */
+.columns strong {
+  color: var(--cycling-text);
+  font-weight: 700;
+}
+
+.columns a.button {
+  background: var(--cycling-accent);
+  border-color: var(--cycling-accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50px;
+  padding: 0.6em 1.8em;
+  margin-top: 0.5em;
+  display: inline-flex;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.columns a.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.4);
+  text-decoration: none;
+}
+
+/* ── Cards Block ───────────────────────────────────────────────────────────── */
+.cards > ul {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.cards > ul > li {
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards > ul > li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+}
+
+.cards .cards-card-image img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  width: 100%;
+  display: block;
+}
+
+.cards .cards-card-body {
+  padding: 24px 24px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards .cards-card-body h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cycling-dark);
+  margin-bottom: 0.4em;
+}
+
+/* Coloured top accent bar per card (nth-child) */
+.cards > ul > li:nth-child(1) { border-top: 4px solid var(--cycling-accent); }
+.cards > ul > li:nth-child(2) { border-top: 4px solid var(--cycling-blue); }
+.cards > ul > li:nth-child(3) { border-top: 4px solid #2ecc71; }
+
+.cards .cards-card-body p {
+  color: var(--cycling-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (width < 900px) {
+  .hero {
+    min-height: 85svh;
+  }
+
+  .columns > div {
+    gap: 32px;
+  }
+
+  .cards > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLAIN-HTML STRUCTURAL STYLES
+   Targets index.plain.html semantic structure (no block classes required)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Remove default section spacing for full-bleed blocks */
+main > div:has(.hero.block),
+main > div:has(.teaser.block) {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Hero: plain HTML fallback ──────────────────────────────────────────── */
+/* When hero block JS hasn't run yet, style the raw div */
+main > div:first-child:not(:has(.hero.block)) {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--cycling-dark);
+}
+
+main > div:first-child:not(:has(.hero.block)) picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+main > div:first-child:not(:has(.hero.block)) picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main > div:first-child:not(:has(.hero.block))::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(7,11,20,.15) 0%, rgba(7,11,20,.88) 100%);
+}
+
+main > div:first-child:not(:has(.hero.block)) h1,
+main > div:first-child:not(:has(.hero.block)) p {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Columns: plain HTML fallback ───────────────────────────────────────── */
+/* Style the raw 2-div structure if block decorator hasn't run */
+main > div:nth-child(2):not(:has(.columns.block)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 80px 32px;
+  background: var(--cycling-light);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main > div:nth-child(2):not(:has(.columns.block)) picture img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+@media (width < 900px) {
+  main > div:nth-child(2):not(:has(.columns.block)) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cards: plain HTML fallback ─────────────────────────────────────────── */
+main > div:nth-child(3):not(:has(.cards.block)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  padding: 64px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main > div:nth-child(3):not(:has(.cards.block)) > div {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+
+main > div:nth-child(3):not(:has(.cards.block)) > div:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.14);
+}
+
+main > div:nth-child(3):not(:has(.cards.block)) > div:nth-child(1) { border-top: 4px solid var(--cycling-accent); }
+main > div:nth-child(3):not(:has(.cards.block)) > div:nth-child(2) { border-top: 4px solid var(--cycling-blue); }
+main > div:nth-child(3):not(:has(.cards.block)) > div:nth-child(3) { border-top: 4px solid #2ecc71; }
+
+main > div:nth-child(3):not(:has(.cards.block)) picture img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+main > div:nth-child(3):not(:has(.cards.block)) h3,
+main > div:nth-child(3):not(:has(.cards.block)) p {
+  padding: 0 20px;
+}
+
+main > div:nth-child(3):not(:has(.cards.block)) h3 {
+  padding-top: 20px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cycling-dark);
+}
+
+main > div:nth-child(3):not(:has(.cards.block)) p {
+  padding-bottom: 20px;
+  font-size: .92rem;
+  color: var(--cycling-muted);
+  line-height: 1.7;
+}

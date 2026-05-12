@@ -1,0 +1,98 @@
+.teaser-container .teaser-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.teaser {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.teaser .teaser-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.teaser .teaser-background picture,
+.teaser .teaser-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark gradient overlay */
+.teaser::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(7, 11, 20, 0.92) 0%,
+    rgba(0, 60, 130, 0.75) 100%
+  );
+}
+
+.teaser .teaser-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 60px 24px;
+  color: #fff;
+}
+
+.teaser .teaser-content h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.teaser .teaser-content h2 span {
+  color: var(--cycling-accent);
+}
+
+.teaser .teaser-content p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 560px;
+  margin: 0 auto 1.75em;
+  line-height: 1.7;
+}
+
+.teaser .teaser-content .button.accent {
+  background: var(--cycling-accent, #ff5722);
+  border-color: var(--cycling-accent, #ff5722);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.7em 2em;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teaser .teaser-content .button.accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 87, 34, 0.45);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .teaser {
+    min-height: 560px;
+  }
+
+  .teaser .teaser-content {
+    padding: 80px 40px;
+  }
+}

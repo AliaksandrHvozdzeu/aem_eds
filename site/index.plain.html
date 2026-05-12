@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELO | Beyond Boundaries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #ff4d00;
+        }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, .brand { font-family: 'Syncopate', sans-serif; }
+        
+        .hero-video-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1541625602330-2277a4c4b28d?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: 1px white;
+            color: transparent;
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width .3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-white">
+
+    <nav class="fixed w-full z-[100] px-6 py-6 transition-all duration-300" id="nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="brand text-2xl tracking-tighter hover:text-[#ff4d00] transition">VELO.</a>
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest">
+                <a href="#experience" class="nav-link tracking-[0.2em]">Experience</a>
+                <a href="#gear" class="nav-link tracking-[0.2em]">The Gear</a>
+                <a href="#join" class="nav-link tracking-[0.2em]">Join Club</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-video-bg h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="z-10 text-center px-4" data-aos="fade-up" data-aos-duration="1500">
+            <h2 class="text-sm tracking-[0.5em] mb-4 text-[#ff4d00] font-bold uppercase">Engineering Motion</h2>
+            <h1 class="text-5xl md:text-9xl font-black mb-8 leading-tight uppercase">Ride the <br><span class="text-stroke">Unseen</span></h1>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#join" class="bg-[#ff4d00] text-white px-8 py-4 rounded-none font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-black transition duration-500">
+                    Explore Routes
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <section id="experience" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <img src="https://images.squarespace-cdn.com/content/v1/60d0a9abd4c21706e74abdd9/046f6bbc-e09c-4157-af40-8e51eb5d8b73/Gray+and+White+Bold+and+Bright+Quote+Instagram+Post+6.png" 
+                         alt="Cycling" class="rounded-none shadow-2xl brightness-75 hover:brightness-100 transition duration-700">
+                    <div class="absolute -bottom-10 -right-10 bg-[#ff4d00] p-12 hidden md:block" data-aos="zoom-in" data-aos-delay="400">
+                        <span class="text-4xl font-bold">120+</span>
+                        <p class="text-[10px] tracking-widest uppercase mt-2">Active Trails</p>
+                    </div>
+                </div>
+                <div class="space-y-8" data-aos="fade-left">
+                    <h2 class="text-4xl md:text-6xl font-bold leading-tight">PUSH THE <br>LIMITS</h2>
+                    <p class="text-gray-400 leading-relaxed text-lg font-light">
+                        Whether it's the steep incline of the French Alps or the gravel paths of the Pacific Northwest, our community provides the data, the gear, and the camaraderie to conquer any terrain.
+                    </p>
+                    <ul class="space-y-4 border-l border-[#ff4d00] pl-6">
+                        <li class="font-bold tracking-widest uppercase text-xs italic">Precision Performance</li>
+                        <li class="font-bold tracking-widest uppercase text-xs italic text-gray-500">Endless Endurance</li>
+                        <li class="font-bold tracking-widest uppercase text-xs italic text-gray-500">Global Community</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gear" class="py-24 bg-[#0f0f0f]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 tracking-tighter" data-aos="fade-up">CURATED GEAR</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card group p-2 hover:border-[#ff4d00] transition duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden h-64 mb-6">
+                        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=800" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-2 uppercase">Carbon S-Series</h3>
+                        <p class="text-xs text-gray-500 mb-6 uppercase tracking-widest underline decoration-[#ff4d00] underline-offset-8">Road Performance</p>
+                    </div>
+                </div>
+                <div class="glass-card group p-2 hover:border-[#ff4d00] transition duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden h-64 mb-6">
+                        <img src="https://hpcbikes.com/cdn/shop/files/TrailblazerPRO2website3-2.jpg" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-2 uppercase">Trailblazer Pro Ultimate</h3>
+                        <p class="text-xs text-gray-500 mb-6 uppercase tracking-widest underline decoration-[#ff4d00] underline-offset-8">Mountain Beast</p>
+                    </div>
+                </div>
+                <div class="glass-card group p-2 hover:border-[#ff4d00] transition duration-500" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden h-64 mb-6">
+                        <img src="https://img.freepik.com/premium-photo/extreme-jump-mountain-bike-hill-against-night-sky_10069-1752.jpg" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-2 uppercase">Night Rider</h3>
+                        <p class="text-xs text-gray-500 mb-6 uppercase tracking-widest underline decoration-[#ff4d00] underline-offset-8">City Commute</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="join" class="py-32 bg-white text-black">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-7xl font-bold mb-8 uppercase tracking-tighter" data-aos="zoom-in">Join the <br>Echelon</h2>
+            <p class="text-xl text-gray-600 mb-12 font-light">Be the first to get exclusive access to events and early product releases.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <input type="email" placeholder="ENTER EMAIL" class="w-full md:w-80 px-8 py-5 bg-gray-100 border-none text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#ff4d00]">
+                <button class="bg-black text-white px-12 py-5 font-bold text-xs uppercase tracking-widest hover:bg-[#ff4d00] transition duration-300 w-full md:w-auto">
+                    Subscribe
+                </button>
+            </div>
+            <div class="mt-32 pt-12 border-t flex flex-col md:flex-row justify-between items-center text-[10px] tracking-[0.3em] font-bold text-gray-400 uppercase">
+                <p>&copy; 2026 VELO CYCLING GROUP</p>
+                <div class="flex space-x-8 mt-6 md:mt-0">
+                    <a href="#" class="hover:text-black">Instagram</a>
+                    <a href="#" class="hover:text-black">Strava</a>
+                    <a href="#" class="hover:text-black">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            duration: 1000
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-[#0a0a0a]', 'py-4', 'shadow-2xl');
+            } else {
+                nav.classList.remove('bg-[#0a0a0a]', 'py-4', 'shadow-2xl');
+            }
+        });
+    </script>
+</body>
+</html>
