@@ -1,0 +1,21 @@
+{
+  "name": "aem-eds-ai-lab",
+  "version": "1.0.0",
+  "description": "AEM Edge Delivery Services + Cloudflare Workers AI personalisation layer — full Docker dev environment with Ollama RAG",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "docker compose up",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:shell": "docker exec -it aem-ai-lab bash",
+    "aem:up": "docker exec -it aem-ai-lab bash -c 'cd /app/site && aem up --addr 0.0.0.0'",
+    "wrangler:dev": "docker exec -it aem-ai-lab bash -c 'cd /app && wrangler dev'",
+    "knowledge:build": "node scripts/build-knowledge.js",
+    "knowledge:watch": "node scripts/watch-knowledge.js"
+  },
+  "devDependencies": {}
+}

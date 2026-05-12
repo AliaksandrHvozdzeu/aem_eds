@@ -1,0 +1,32 @@
+# ── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+
+# ── AEM boilerplate (cloned at runtime by dev-start) ─────────────────────────
+# The site/ folder is auto-cloned inside the container — do NOT commit it.
+# To work on site files locally, run `docker exec -it aem-ai-lab bash`
+# or mount a pre-cloned checkout as a separate volume.
+site/
+
+# ── Auto-generated knowledge index ───────────────────────────────────────────
+# Rebuilt from knowledge/*.md by running: npm run knowledge:build
+# Committed here so the repo is immediately runnable without the build step.
+# If you add/edit knowledge files, regenerate with: npm run knowledge:build
+# scripts/knowledge-data.js
+
+# ── Wrangler / Cloudflare ─────────────────────────────────────────────────────
+.wrangler/
+
+# ── Docker volumes (local data, never committed) ──────────────────────────────
+ollama-data/
+qdrant-data/
+
+# ── OS / editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.local
+
+# ── JetBrains IDEs ────────────────────────────────────────────────────────────
+.idea/
+*.iml
