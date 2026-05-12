@@ -11,7 +11,7 @@ and CTA buttons on the fly — all inside Docker, no cloud services required.
 
 ---
 
-## What You'll Learn
+## What I learned from this project
 
 | Topic | Where |
 |-------|-------|
@@ -25,38 +25,8 @@ and CTA buttons on the fly — all inside Docker, no cloud services required.
 
 ---
 
-## Architecture
 
-```
-Browser request
-       │
-       ▼
-┌──────────────────────────────────────────────────────┐
-│  Cloudflare Worker   (wrangler dev — :8787)          │
-│                                                      │
-│  1. fetch page HTML from AEM (:3000)                 │
-│  2. extract content with HTMLRewriter (streaming)    │
-│  3. BM25 search → top-K knowledge snippets           │
-│  4. build RAG prompt (content + snippets + params)   │
-│  5. POST /api/generate → Ollama (:11434) → JSON      │
-│  6. applyRewrites with HTMLRewriter (streaming)      │
-└──────────────────────────────────────────────────────┘
-       │
-       ▼
- Personalised page delivered to browser
-
-─────────────────────────────────────────────────────────
-
-All three services run inside one Docker container:
-
-  ┌─────────────────────────────────────────┐
-  │  Docker container  aem-ai-lab           │
-  │                                         │
-  │  ● aem up         :3000  (AEM EDS CLI)  │
-  │  ● wrangler dev   :8787  (CF Worker)    │
-  │  ● ollama serve   :11434 (LLM server)   │
-  └─────────────────────────────────────────┘
-```
+![eds.jpg](resources/eds.jpg)
 
 ---
 
